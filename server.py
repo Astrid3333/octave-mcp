@@ -144,6 +144,7 @@ from game_theory_tool import compute_game_theory, GAME_THEORY_TOOL_SCHEMA
 import tensor_calculus_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import julia_mandelbrot_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import voronoi_delaunay_tool  # auto-registra via tool_registry, no requiere mas ediciones
+import optics_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import algebraic_curve_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import joukowski_schwarz_christoffel_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import morse_theory_tool  # auto-registra via tool_registry, no requiere mas ediciones
@@ -434,6 +435,8 @@ import systemic_risk_tool  # auto-registra via tool_registry
 import genetic_ternary_encoder_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import material_substitution_tool  # auto-registra via tool_registry
 import biomass_to_advanced_materials_tool  # auto-registra
+import quantifier_logic_tool  # auto-registra via tool_registry
+import validity_domain_tool  # auto-registra via tool_registry
 TOOLS = [
     {
             "name": "run_octave",
