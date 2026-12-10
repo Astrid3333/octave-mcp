@@ -1,12 +1,28 @@
 # Estado de migración mode=validate — octave-mcp
 
-Última actualización: 2026-08-22 (post-commit 525cc66)
+Última actualización: 2026-12-10
 
 ## Resumen
-- Total tools registradas: 240
-- Con mode=validate (evaluadas, todas PASSED): 209 (+2 reales: toxicity_predictor
-  y ancient_calculator, no detectadas por discovery — ver notas abajo)
-- Sin mode=validate en el discovery automático: 31
+Snapshot verificado el 2026-12-10 con `run_all_validations.py`:
+
+- Total tools registradas: 413 (410 únicas + 3 alias deprecados:
+  `ethnomath_comparative_tool`, `ethnomath_hybrid_tool`, `ethnomath2`)
+- Con mode=validate (evaluadas, todas PASSED): 411
+- Sin mode=validate en el discovery automático: 2
+
+El repo recibe tools nuevas de forma continua, asi que los conteos de este
+encabezado son un snapshot fechado, no un valor fijo: repeti la auditoria y
+los numeros fueron 396 -> 410 -> 413 en la misma sesion. Para el estado
+vigente, ejecutar `run_all_validations.py` y `ci/smoke.py`.
+
+Nota de conteo: 19 tools declaran un `mode` sin `validate` en el enum, pero
+solo 2 quedan fuera de la evaluacion automatica (`goertzel` y
+`pipeline_composer`); las otras 17 se resuelven por override o modo
+alternativo definido en `run_all_validations.py`.
+
+## Nota: las tablas de Grupo 2 y Grupo 3 heredan el corte de 2026-08-22
+Las listas de pendientes conservan el estado de la auditoría de agosto; los
+conteos del encabezado están actualizados a 2026-12-10.
 
 ## Nota: toxicity_predictor
 Tiene wrapper de validate funcional (23 checks, todos pasan si se llama
@@ -92,6 +108,13 @@ donde el schema que se edita no es el que se registra.
 | Tool | Notas |
 |---|---|
 | levant | revisar (última pendiente) |
+
+## Resueltas — ciclo 2026-11-30
+
+| Tool | Resultado |
+|---|---|
+| quantifier_logic_tool | ✅ validate agregado (16 checks: tabla de verdad de `P -> Q`, satisfaccion, contradiccion, cuantificadores sobre dominio finito, witnesses, contraejemplos, implicacion valida, implicacion con contraejemplo, antecedente falso implica vacuamente, error de sintaxis). Detectada por discovery automatico (usa mode). |
+| validity_domain_tool | ✅ validate agregado (12 checks: polo en `1/(x-2)`, exclusion de `log(x)`, de `sqrt(x-1)`, de `tan(x)` y de `asin(x)`, serie geometrica, radio de convergencia de `1/(1-x)`, dominio de validez de `poiseuille` dentro y fuera de rango, catalogo de modelos). Detectada por discovery automatico (usa mode). |
 
 ## Próximos pasos
 1. Revisar la última pendiente (levant).
