@@ -62,6 +62,9 @@ import bem_electromagnetic_tool  # auto-registra via tool_registry, no requiere 
 import statmech_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import molecular_dynamics_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import dft_tool  # auto-registra via tool_registry, no requiere mas ediciones
+import metabolic_fba_tool  # auto-registra via tool_registry, no requiere mas ediciones
+import gillespie_ssa_tool  # auto-registra via tool_registry, no requiere mas ediciones
+import atomic_rydberg_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import alkahest_cas_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import maxima_eval_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import sagebrush_math_tool  # auto-registra via tool_registry, no requiere mas ediciones

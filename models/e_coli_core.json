@@ -1,0 +1,1844 @@
+{
+ "model_id": "e_coli_core",
+ "metabolites": [
+  "13dpg_c",
+  "2pg_c",
+  "3pg_c",
+  "6pgc_c",
+  "6pgl_c",
+  "ac_c",
+  "ac_e",
+  "acald_c",
+  "acald_e",
+  "accoa_c",
+  "acon_C_c",
+  "actp_c",
+  "adp_c",
+  "akg_c",
+  "akg_e",
+  "amp_c",
+  "atp_c",
+  "cit_c",
+  "co2_c",
+  "co2_e",
+  "coa_c",
+  "dhap_c",
+  "e4p_c",
+  "etoh_c",
+  "etoh_e",
+  "f6p_c",
+  "fdp_c",
+  "for_c",
+  "for_e",
+  "fru_e",
+  "fum_c",
+  "fum_e",
+  "g3p_c",
+  "g6p_c",
+  "glc__D_e",
+  "gln__L_c",
+  "gln__L_e",
+  "glu__L_c",
+  "glu__L_e",
+  "glx_c",
+  "h2o_c",
+  "h2o_e",
+  "h_c",
+  "h_e",
+  "icit_c",
+  "lac__D_c",
+  "lac__D_e",
+  "mal__L_c",
+  "mal__L_e",
+  "nad_c",
+  "nadh_c",
+  "nadp_c",
+  "nadph_c",
+  "nh4_c",
+  "nh4_e",
+  "o2_c",
+  "o2_e",
+  "oaa_c",
+  "pep_c",
+  "pi_c",
+  "pi_e",
+  "pyr_c",
+  "pyr_e",
+  "q8_c",
+  "q8h2_c",
+  "r5p_c",
+  "ru5p__D_c",
+  "s7p_c",
+  "succ_c",
+  "succ_e",
+  "succoa_c",
+  "xu5p__D_c"
+ ],
+ "reactions": [
+  {
+   "id": "ACALD",
+   "name": "acetaldehyde dehydrogenase (acetylating)",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "acald_c",
+    "coa_c",
+    "nad_c",
+    "accoa_c",
+    "h_c",
+    "nadh_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "ACALDt",
+   "name": "R acetaldehyde reversible - transport",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "acald_e",
+    "acald_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "ACKr",
+   "name": "acetate kinase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "ac_c",
+    "atp_c",
+    "actp_c",
+    "adp_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "ACONTa",
+   "name": "aconitase (half-reaction A, Citrate hydro-lyase)",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "cit_c",
+    "acon_C_c",
+    "h2o_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "ACONTb",
+   "name": "aconitase (half-reaction B, Isocitrate hydro-lyase)",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "acon_C_c",
+    "h2o_c",
+    "icit_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "ACt2r",
+   "name": "R acetate reversible transport via proton - symport",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "ac_e",
+    "h_e",
+    "ac_c",
+    "h_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "ADK1",
+   "name": "adenylate kinase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "amp_c",
+    "atp_c",
+    "adp_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    2.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "AKGDH",
+   "name": "2-Oxogluterate dehydrogenase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "akg_c",
+    "coa_c",
+    "nad_c",
+    "co2_c",
+    "nadh_c",
+    "succoa_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "AKGt2r",
+   "name": "R 2 oxoglutarate reversible transport via - symport",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "akg_e",
+    "h_e",
+    "akg_c",
+    "h_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "ALCD2x",
+   "name": "alcohol dehydrogenase (ethanol)",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "etoh_c",
+    "nad_c",
+    "acald_c",
+    "h_c",
+    "nadh_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "ATPM",
+   "name": "ATP maintenance requirement",
+   "lb": 8.39,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "atp_c",
+    "h2o_c",
+    "adp_c",
+    "h_c",
+    "pi_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "ATPS4r",
+   "name": "ATP synthase (four protons for one ATP)",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "adp_c",
+    "h_e",
+    "pi_c",
+    "atp_c",
+    "h2o_c",
+    "h_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -4.0,
+    -1.0,
+    1.0,
+    1.0,
+    3.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "Biomass_Ecoli_core",
+   "name": "Biomass Objective Function with GAM",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "3pg_c",
+    "accoa_c",
+    "atp_c",
+    "e4p_c",
+    "f6p_c",
+    "g3p_c",
+    "g6p_c",
+    "gln__L_c",
+    "glu__L_c",
+    "h2o_c",
+    "nad_c",
+    "nadph_c",
+    "oaa_c",
+    "pep_c",
+    "pyr_c",
+    "r5p_c",
+    "adp_c",
+    "akg_c",
+    "coa_c",
+    "h_c",
+    "nadh_c",
+    "nadp_c",
+    "pi_c"
+   ],
+   "stoich_coefs": [
+    -1.496,
+    -3.7478,
+    -59.81,
+    -0.361,
+    -0.0709,
+    -0.129,
+    -0.205,
+    -0.2557,
+    -4.9414,
+    -59.81,
+    -3.547,
+    -13.0279,
+    -1.7867,
+    -0.5191,
+    -2.8328,
+    -0.8977,
+    59.81,
+    4.1182,
+    3.7478,
+    59.81,
+    3.547,
+    13.0279,
+    59.81
+   ],
+   "obj": 1.0
+  },
+  {
+   "id": "CO2t",
+   "name": "R CO2 transporter via - diffusion",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "co2_e",
+    "co2_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "CS",
+   "name": "citrate synthase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "accoa_c",
+    "h2o_c",
+    "oaa_c",
+    "cit_c",
+    "coa_c",
+    "h_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "CYTBD",
+   "name": "cytochrome oxidase bd (ubiquinol-8: 2 protons)",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "h_c",
+    "o2_c",
+    "q8h2_c",
+    "h2o_c",
+    "h_e",
+    "q8_c"
+   ],
+   "stoich_coefs": [
+    -2.0,
+    -0.5,
+    -1.0,
+    1.0,
+    2.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "D_LACt2",
+   "name": "R D lactate transport via proton - symport",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "h_e",
+    "lac__D_e",
+    "h_c",
+    "lac__D_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "ENO",
+   "name": "enolase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "2pg_c",
+    "h2o_c",
+    "pep_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "ETOHt2r",
+   "name": "ETOHt2r",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "etoh_e",
+    "h_e",
+    "etoh_c",
+    "h_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_ac_e",
+   "name": "Acetate exchange",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "ac_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_acald_e",
+   "name": "Acetaldehyde exchange",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "acald_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_akg_e",
+   "name": "2-Oxoglutarate exchange",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "akg_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_co2_e",
+   "name": "CO2 exchange",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "co2_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_etoh_e",
+   "name": "Ethanol exchange",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "etoh_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_for_e",
+   "name": "Formate exchange",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "for_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_fru_e",
+   "name": "D-Fructose exchange",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "fru_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_fum_e",
+   "name": "Fumarate exchange",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "fum_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_glc__D_e",
+   "name": "D-Glucose exchange",
+   "lb": -10.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "glc__D_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_gln__L_e",
+   "name": "L-Glutamine exchange",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "gln__L_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_glu__L_e",
+   "name": "L-Glutamate exchange",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "glu__L_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_h_e",
+   "name": "H+ exchange",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "h_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_h2o_e",
+   "name": "H2O exchange",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "h2o_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_lac__D_e",
+   "name": "D-lactate exchange",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "lac__D_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_mal__L_e",
+   "name": "L-Malate exchange",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "mal__L_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_nh4_e",
+   "name": "Ammonia exchange",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "nh4_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_o2_e",
+   "name": "O2 exchange",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "o2_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_pi_e",
+   "name": "Phosphate exchange",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "pi_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_pyr_e",
+   "name": "Pyruvate exchange",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "pyr_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "EX_succ_e",
+   "name": "Succinate exchange",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "succ_e"
+   ],
+   "stoich_coefs": [
+    -1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "FBA",
+   "name": "fructose-bisphosphate aldolase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "fdp_c",
+    "dhap_c",
+    "g3p_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "FBP",
+   "name": "fructose-bisphosphatase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "fdp_c",
+    "h2o_c",
+    "f6p_c",
+    "pi_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "FORt2",
+   "name": "formate transport in via proton symport",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "for_e",
+    "h_e",
+    "for_c",
+    "h_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "FORti",
+   "name": "formate transport via diffusion",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "for_c",
+    "for_e"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "FRD7",
+   "name": "fumarate reductase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "fum_c",
+    "q8h2_c",
+    "q8_c",
+    "succ_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "FRUpts2",
+   "name": "R Fructose transport via PEPPyr PTS-f6p - generating",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "fru_e",
+    "pep_c",
+    "f6p_c",
+    "pyr_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "FUM",
+   "name": "fumarase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "fum_c",
+    "h2o_c",
+    "mal__L_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "FUMt2_2",
+   "name": "R Fumarate transport via proton symport-2 - H",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "fum_e",
+    "h_e",
+    "fum_c",
+    "h_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -2.0,
+    1.0,
+    2.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "G6PDH2r",
+   "name": "glucose 6-phosphate dehydrogenase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "g6p_c",
+    "nadp_c",
+    "6pgl_c",
+    "h_c",
+    "nadph_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "GAPD",
+   "name": "glyceraldehyde-3-phosphate dehydrogenase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "g3p_c",
+    "nad_c",
+    "pi_c",
+    "13dpg_c",
+    "h_c",
+    "nadh_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "GLCpts",
+   "name": "D-glucose transport via PEP:Pyr PTS",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "glc__D_e",
+    "pep_c",
+    "g6p_c",
+    "pyr_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "GLNS",
+   "name": "glutamine synthetase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "atp_c",
+    "glu__L_c",
+    "nh4_c",
+    "adp_c",
+    "gln__L_c",
+    "h_c",
+    "pi_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "GLNabc",
+   "name": "GLNabc",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "atp_c",
+    "gln__L_e",
+    "h2o_c",
+    "adp_c",
+    "gln__L_c",
+    "h_c",
+    "pi_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "GLUDy",
+   "name": "glutamate dehydrogenase (NADP)",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "glu__L_c",
+    "h2o_c",
+    "nadp_c",
+    "akg_c",
+    "h_c",
+    "nadph_c",
+    "nh4_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "GLUN",
+   "name": "glutaminase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "gln__L_c",
+    "h2o_c",
+    "glu__L_c",
+    "nh4_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "GLUSy",
+   "name": "glutamate synthase (NADPH)",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "akg_c",
+    "gln__L_c",
+    "h_c",
+    "nadph_c",
+    "glu__L_c",
+    "nadp_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    2.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "GLUt2r",
+   "name": "R L glutamate transport via proton - symport-reversible",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "glu__L_e",
+    "h_e",
+    "glu__L_c",
+    "h_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "GND",
+   "name": "phosphogluconate dehydrogenase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "6pgc_c",
+    "nadp_c",
+    "co2_c",
+    "nadph_c",
+    "ru5p__D_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "H2Ot",
+   "name": "R H2O transport via - diffusion",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "h2o_e",
+    "h2o_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "ICDHyr",
+   "name": "isocitrate dehydrogenase (NADP)",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "icit_c",
+    "nadp_c",
+    "akg_c",
+    "co2_c",
+    "nadph_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "ICL",
+   "name": "Isocitrate lyase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "icit_c",
+    "glx_c",
+    "succ_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "LDH_D",
+   "name": "D-lactate dehydrogenase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "lac__D_c",
+    "nad_c",
+    "h_c",
+    "nadh_c",
+    "pyr_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "MALS",
+   "name": "malate synthase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "accoa_c",
+    "glx_c",
+    "h2o_c",
+    "coa_c",
+    "h_c",
+    "mal__L_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "MALt2_2",
+   "name": "R Malate transport via proton symport-2 - H",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "h_e",
+    "mal__L_e",
+    "h_c",
+    "mal__L_c"
+   ],
+   "stoich_coefs": [
+    -2.0,
+    -1.0,
+    2.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "MDH",
+   "name": "malate dehydrogenase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "mal__L_c",
+    "nad_c",
+    "h_c",
+    "nadh_c",
+    "oaa_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "ME1",
+   "name": "malic enzyme (NAD)",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "mal__L_c",
+    "nad_c",
+    "co2_c",
+    "nadh_c",
+    "pyr_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "ME2",
+   "name": "malic enzyme (NADP)",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "mal__L_c",
+    "nadp_c",
+    "co2_c",
+    "nadph_c",
+    "pyr_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "NADH16",
+   "name": "NADH dehydrogenase (ubiquinone-8 & 3 protons)",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "h_c",
+    "nadh_c",
+    "q8_c",
+    "h_e",
+    "nad_c",
+    "q8h2_c"
+   ],
+   "stoich_coefs": [
+    -4.0,
+    -1.0,
+    -1.0,
+    3.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "NADTRHD",
+   "name": "NAD transhydrogenase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "nad_c",
+    "nadph_c",
+    "nadh_c",
+    "nadp_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "NH4t",
+   "name": "R ammonia reversible - transport",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "nh4_e",
+    "nh4_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "O2t",
+   "name": "R o2 - transport-diffusion",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "o2_e",
+    "o2_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "PDH",
+   "name": "pyruvate dehydrogenase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "coa_c",
+    "nad_c",
+    "pyr_c",
+    "accoa_c",
+    "co2_c",
+    "nadh_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "PFK",
+   "name": "phosphofructokinase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "atp_c",
+    "f6p_c",
+    "adp_c",
+    "fdp_c",
+    "h_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "PFL",
+   "name": "pyruvate formate lyase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "coa_c",
+    "pyr_c",
+    "accoa_c",
+    "for_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "PGI",
+   "name": "glucose-6-phosphate isomerase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "g6p_c",
+    "f6p_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "PGK",
+   "name": "phosphoglycerate kinase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "3pg_c",
+    "atp_c",
+    "13dpg_c",
+    "adp_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "PGL",
+   "name": "6-phosphogluconolactonase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "6pgl_c",
+    "h2o_c",
+    "6pgc_c",
+    "h_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "PGM",
+   "name": "phosphoglycerate mutase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "2pg_c",
+    "3pg_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "PIt2r",
+   "name": "R phosphate reversible transport via - symport",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "h_e",
+    "pi_e",
+    "h_c",
+    "pi_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "PPC",
+   "name": "phosphoenolpyruvate carboxylase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "co2_c",
+    "h2o_c",
+    "pep_c",
+    "h_c",
+    "oaa_c",
+    "pi_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "PPCK",
+   "name": "phosphoenolpyruvate carboxykinase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "atp_c",
+    "oaa_c",
+    "adp_c",
+    "co2_c",
+    "pep_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "PPS",
+   "name": "phosphoenolpyruvate synthase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "atp_c",
+    "h2o_c",
+    "pyr_c",
+    "amp_c",
+    "h_c",
+    "pep_c",
+    "pi_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    2.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "PTAr",
+   "name": "phosphotransacetylase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "accoa_c",
+    "pi_c",
+    "actp_c",
+    "coa_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "PYK",
+   "name": "pyruvate kinase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "adp_c",
+    "h_c",
+    "pep_c",
+    "atp_c",
+    "pyr_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "PYRt2",
+   "name": "R pyruvate transport in via proton - symport",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "h_e",
+    "pyr_e",
+    "h_c",
+    "pyr_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "RPE",
+   "name": "ribulose 5-phosphate 3-epimerase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "ru5p__D_c",
+    "xu5p__D_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "RPI",
+   "name": "ribose-5-phosphate isomerase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "r5p_c",
+    "ru5p__D_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "SUCCt2_2",
+   "name": "R succinate transport via proton symport-2 - H",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "h_e",
+    "succ_e",
+    "h_c",
+    "succ_c"
+   ],
+   "stoich_coefs": [
+    -2.0,
+    -1.0,
+    2.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "SUCCt3",
+   "name": "succinate transport out via proton antiport",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "h_e",
+    "succ_c",
+    "h_c",
+    "succ_e"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "SUCDi",
+   "name": "succinate dehydrogenase (irreversible)",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "q8_c",
+    "succ_c",
+    "fum_c",
+    "q8h2_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "SUCOAS",
+   "name": "succinyl-CoA synthetase (ADP-forming)",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "atp_c",
+    "coa_c",
+    "succ_c",
+    "adp_c",
+    "pi_c",
+    "succoa_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "TALA",
+   "name": "transaldolase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "g3p_c",
+    "s7p_c",
+    "e4p_c",
+    "f6p_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "THD2",
+   "name": "R NAD - P-transhydrogenase",
+   "lb": 0.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "h_e",
+    "nadh_c",
+    "nadp_c",
+    "h_c",
+    "nad_c",
+    "nadph_c"
+   ],
+   "stoich_coefs": [
+    -2.0,
+    -1.0,
+    -1.0,
+    2.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "TKT1",
+   "name": "transketolase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "r5p_c",
+    "xu5p__D_c",
+    "g3p_c",
+    "s7p_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "TKT2",
+   "name": "transketolase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "e4p_c",
+    "xu5p__D_c",
+    "f6p_c",
+    "g3p_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "obj": 0.0
+  },
+  {
+   "id": "TPI",
+   "name": "triose-phosphate isomerase",
+   "lb": -1000.0,
+   "ub": 1000.0,
+   "stoich_mets": [
+    "dhap_c",
+    "g3p_c"
+   ],
+   "stoich_coefs": [
+    -1.0,
+    1.0
+   ],
+   "obj": 0.0
+  }
+ ]
+}

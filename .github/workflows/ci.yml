@@ -28,5 +28,26 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Smoke (initialize + 386 tools + 2 validate)
+      - name: Smoke (initialize + 410 tools + 2 validate)
         run: python ci/smoke.py
+
+  octave-smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install Octave
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends octave
+      - name: Check Octave + glpk
+        run: |
+          octave --version
+          octave --no-gui --no-init-file --eval \
+            "assert(exist('glpk') > 0, 'glpk no disponible'); disp('glpk ok')"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Smoke Octave (metabolic_fba + gillespie_ssa + atomic_rydberg)
+        run: python ci/smoke_octave.py

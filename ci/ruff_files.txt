@@ -38,3 +38,14 @@ tests/test_pipeline_composer.py
 tests/test_audio_math.py
 pipeline_composer_tool.py
 audio_math_tool.py
+
+# Tools con motor Octave y submotor Python opcional
+# (metabolic_fba_tool, gillespie_ssa_tool, atomic_rydberg_tool)
+metabolic_fba_tool.py
+gillespie_ssa_tool.py
+atomic_rydberg_tool.py
+_fba_worker.py
+_gillespy_worker.py
+_arc_worker.py
+tests/test_octave_submotor_tools.py
+ci/smoke_octave.py

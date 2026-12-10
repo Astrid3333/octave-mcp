@@ -16,6 +16,13 @@ health_check_output.json
 submotors/*/target/
 .venv-pyscf/
 .venv/
+# Submotores Python opcionales de las tools con motor Octave:
+#   .venv-cobra    -> COBRApy (metabolic_fba_tool)
+#   .venv-gillespy -> gillespy2 (gillespie_ssa_tool)
+#   .venv-arc      -> ARC Atomic Rydberg Calculator (atomic_rydberg_tool)
+.venv-cobra/
+.venv-gillespy/
+.venv-arc/
 # artefactos accidentales (salida PostScript de ImageMagick con nombres que
 # coinciden con módulos stdlib de Python)
 /json
