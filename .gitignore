@@ -14,6 +14,8 @@ health_check_output.json
 
 # Rust submotors
 submotors/*/target/
+# Submotor Smoldyn (binario compilado desde el codigo fuente oficial)
+submotors/smoldyn/bin/
 .venv-pyscf/
 .venv/
 # Submotores Python opcionales de las tools con motor Octave:
