@@ -9,6 +9,7 @@ import shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
 import tool_registry
+import geodetic_coord_tool  # auto-registra via tool_registry
 import debt_snowball_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import retirement_planner_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import life_insurance_math_tool  # auto-registra via tool_registry, no requiere mas ediciones
@@ -260,6 +261,8 @@ import curvilinear_coordinates_tool  # auto-registra via tool_registry
 import trilinear_coordinates_tool  # auto-registra via tool_registry
 import ternary_combinatorics_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import combinatorics_tool  # auto-registra via tool_registry
+import battery_sodium_tool  # auto-registra via tool_registry
+import chrono_tool  # auto-registra via tool_registry
 import polya_burnside_tool  # auto-registra via tool_registry
 import generating_functions_tool  # auto-registra via tool_registry
 import block_designs_tool  # auto-registra via tool_registry
@@ -440,6 +443,17 @@ import material_substitution_tool  # auto-registra via tool_registry
 import biomass_to_advanced_materials_tool  # auto-registra
 import quantifier_logic_tool  # auto-registra via tool_registry
 import validity_domain_tool  # auto-registra via tool_registry
+import glass_batch_tool  # auto-registra via tool_registry
+import glass_properties_tool  # auto-registra via tool_registry
+import glass_melting_energy_tool  # auto-registra via tool_registry
+import fining_bubble_tool  # auto-registra via tool_registry
+import glass_color_redox_tool  # auto-registra via tool_registry
+import cullet_contamination_tool  # auto-registra via tool_registry
+import glass_wash_tool  # auto-registra via tool_registry
+import qutip_tool  # auto-registra via tool_registry
+import membrane_potential_tool  # auto-registra via tool_registry (tools/)
+import smoldyn_diffusion_tool  # auto-registra via tool_registry (tools/)
+import cobrapy_fba_tool  # auto-registra via tool_registry (tools/)
 TOOLS = [
     {
             "name": "run_octave",
