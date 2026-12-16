@@ -1,5 +1,6 @@
 numpy
 scipy
+pybamm>=24.1
 sympy
 scikit-learn
 matplotlib
@@ -13,3 +14,5 @@ okada_wrapper
 cypari
 python-flint
 symengine
+# PyChrono (Project Chrono) no va por pip: vive en el entorno conda
+# .chrono (creado con micromamba -c conda-forge pychrono=10.0.0 python=3.12)

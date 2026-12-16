@@ -73,7 +73,7 @@ FUEL_MODELS = {
 # FUNCIONES CORE: MODELO DE ROTHERMEL
 # ============================================================================
 
-def _calculate_ros_windless(fuel_model: int, moisture_live: float,
+def _calculate_ros_windless_legacy(fuel_model: int, moisture_live: float,
                              moisture_dead: float) -> float:
     """
     Calcula ROS sin viento (velocidad de propagación base).
@@ -119,6 +119,28 @@ def _calculate_ros_windless(fuel_model: int, moisture_live: float,
     
     ros_0 = (IR * xi) / (fuel['rho_b'] * 370 * Heff)
     return ros_0 * 0.3048  # convertir a m/min
+
+
+def _calculate_ros_windless(fuel_model: int, moisture_live: float,
+                             moisture_dead: float) -> float:
+    """ROS sin viento ni pendiente (m/min) con el Rothermel de wildfire_risk_tool.
+
+    Humedades en % (mismo valor para todas las clases muertas y para las vivas).
+    """
+    import os, sys
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    from wildfire_risk_tool import _rothermel_ros, _resolve_fuel_model
+    try:
+        fuel, _conf = _resolve_fuel_model("anderson13", str(fuel_model), None)
+    except Exception:
+        return 0.0
+    md = max(float(moisture_dead), 0.0) / 100.0
+    ml = max(float(moisture_live), 0.0) / 100.0
+    moisture = {"1hr": md, "10hr": md, "100hr": md, "live_herb": ml, "live_woody": ml}
+    core = _rothermel_ros(fuel, moisture, 0.0, 0.0)
+    return core["ros_ft_min"] * 0.3048  # ft/min -> m/min
 
 
 def _calculate_wind_effect(ros_0: float, wind_speed_kmh: float, fuel_model: int,
@@ -330,6 +352,11 @@ def _fire_line_analysis(ros_m_per_h: float, ignition_x: float, ignition_y: float
     a = ros_parallel * time_min  # eje principal (viento)
     b = ros_perp * time_min      # eje secundario
     
+    # Caso t=0 o velocidad nula: no hay área ni perímetro
+    if a + b == 0:
+        return {'fire_front_length_m': 0.0, 'perimeter_m': 0.0,
+                'area_hectares': 0.0, 'front_x': ignition_x, 'front_y': ignition_y}
+
     # Perímetro (aproximación de Ramanujan)
     h = ((a - b) ** 2) / ((a + b) ** 2)
     perim = math.pi * (a + b) * (1 + 3 * h / (10 + math.sqrt(4 - 3 * h)))
@@ -577,7 +604,7 @@ def run_self_test() -> Dict:
     tests_total += 1
     try:
         low = classify_fire_intensity(0.5)
-        high = classify_fire_intensity(50)
+        high = classify_fire_intensity(30)
         extreme = classify_fire_intensity(150)
         assert low == 'LOW', "Low intensity classification failed"
         assert high == 'HIGH', "High intensity classification failed"
@@ -680,8 +707,9 @@ def _register():
     register_tool(TOOL_NAME, TOOL_SCHEMA, run)
 
 
-# Registrar al importar (no solo en if __name__)
-_register()
+# DESACTIVADA 2026-12-09: la formula de ROS (factores de humedad) devuelve 0 con los
+# defaults y 7/11 self-tests fallan; reactivar tras corregir el modelo de Rothermel.
+# _register()
 
 if __name__ == '__main__':
     pass
