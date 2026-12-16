@@ -93,7 +93,10 @@ import landslide_risk_tool  # auto-registra via tool_registry, no requiere mas e
 import disaster_economics_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import social_impact_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import math_pipeline_tool  # auto-registra via tool_registry, no requiere mas ediciones
-import ocas_symbolic_tool  # auto-registra via tool_registry, no requiere mas ediciones
+try:
+    import ocas_symbolic_tool  # opcional: ocas retirado de PyPI
+except ImportError as exc:
+    print(f"ocas_symbolic_tool omitida: {exc}", file=sys.stderr)
 import pipeline_composer_tool  # auto-registra via tool_registry: encadena cualquier tool MCP
 import pipeline_orchestrator_tool  # auto-registra via tool_registry, no requiere mas ediciones
 import ternary_arithmetic_tool  # auto-registra via tool_registry, no requiere mas ediciones
