@@ -29,12 +29,12 @@ SKILL_PATH = "skills/octave-mcp/SKILL.md"
 # regenerar con regenerate_skill_content.py.
 _SKILL_MD_EMBEDDED = r"""---
 name: octave-mcp
-description: Use when the user wants scientific/numeric computation served by their local GNU Octave MCP server — linear algebra, ODEs/PDEs, symbolic math, curve fitting, physics/chemistry/biology simulations, plotting data, or "run this in Octave". Talks to the `octave` MCP (meta-tools only), so it covers all 387 tools (390 with deprecated aliases). Also use when debugging why an octave-mcp tool fails or validating the whole tool suite.
+description: Use when the user wants scientific/numeric computation served by their local GNU Octave MCP server — linear algebra, ODEs/PDEs, symbolic math, curve fitting, physics/chemistry/biology simulations, plotting data, or "run this in Octave". Talks to the `octave` MCP (meta-tools only), so it covers all **410 tools** (413 with deprecated aliases). Also use when debugging why an octave-mcp tool fails or validating the whole tool suite.
 ---
 
 # Octave MCP (local)
 
-A local MCP server exposing 387 numeric/simulation tools backed by GNU Octave
+A local MCP server exposing 410 numeric/simulation tools backed by GNU Octave
 and Python. It lives at `/home/astrid/octave-mcp` and is registered in opencode
 as the MCP `octave` (global opencode config, `mcp.octave`, command
 `cd /home/astrid/octave-mcp && exec .venv/bin/python server.py`).
@@ -52,7 +52,7 @@ as the MCP `octave` (global opencode config, `mcp.octave`, command
 Never invent a tool name from memory. Always:
 `list_tools` → `get_tool_schema` → `call_tool`.
 
-`tools/list_full` (387 entries) is a private endpoint for the validation
+`tools/list_full` (410 entries) is a private endpoint for the validation
 harness, not for clients.
 
 ## 1 · Calling convention
@@ -78,10 +78,18 @@ harness, not for clients.
 
 ## 2 · Known gaps in this environment (verified 2026-11-14)
 
-**None open.** The full validation suite is green: 384/384 tools that expose
-a `validate` mode pass (387 listed + 3 deprecated aliases = 390), 0 FAILED,
-0 ERROR; the 6 remaining tools expose no `validate` mode and are reported
-as SKIPPED. If
+**None open.** The full validation suite is green: 411 tools that expose
+a `validate` mode pass (410 listed + 3 deprecated aliases = 413), 0 FAILED,
+0 ERROR; the 2 remaining tools expose no `validate` mode and are reported
+as SKIPPED. Validated on 2026-12-09 with smoke PASS (12 tools), CI PASS.
+The new glass tools (pasted-6.txt) validated: glass_batch_tool 11/11,
+glass_properties_tool 13/13, glass_melting_energy_tool 8/8, fining_bubble_tool
+9/9, glass_color_redox_tool 10/10, cullet_contamination_tool 11/11,
+glass_wash_tool 9/9. The biology tools added the same day validated:
+membrane_potential_tool 12/12 (Nernst / Goldman-Hodgkin-Katz /
+Nernst-Planck, no external dependencies), smoldyn_diffusion_tool 5/5
+(Smoldyn v2.76 compiled from the official sources) and cobrapy_fba_tool 6/6
+(COBRApy 0.32.1 in its own venv, FBA on e_coli_core). If
 something breaks after a machine change, check the fixed list
 below first — those are the things that used to fail:
 
@@ -90,6 +98,16 @@ below first — those are the things that used to fail:
 - Rust sub-motors are compiled (`cargo build --release` in each of
   `submotors/{cfd_cavity,bem_electromagnetic,fem_poisson2d}/`) → `cfd_tool`,
   `bem_electromagnetic_tool` and `fem_electromagnetic_tool` pass.
+- Smoldyn v2.76 is compiled from the official sources (cmake with
+  `-DOPTION_USE_OPENGL=OFF -DOPTION_PYTHON=OFF`; binary in
+  `submotors/smoldyn/bin/smoldyn`, rebuild with `submotors/smoldyn/build.sh`)
+  → `smoldyn_diffusion_tool` passes its 5 validate checks (diffusion variance,
+  conservation, profile mean, A to B decay, and a negative control).
+- COBRApy 0.32.1 lives in its own venv at `submotors/cobrapy_core/.venv`
+  (never in the server venv) and `submotors/cobrapy_core/run_fba.py` speaks
+  JSON over stdin and stdout → `cobrapy_fba_tool` passes its 6 validate
+  checks (growth against the published reference, mass balance, two
+  knockouts, anaerobic growth, negative control).
 - Octave forge packages are installed (via `ppa:ubuntuhandbook1/octave`
   which provides `octave-dev 11.3`; then `pkg install -forge control` +
   `signal`) → `compute_hilbert_transform` passes.
@@ -310,9 +328,9 @@ A local (untracked) `.git/hooks/pre-push` runs the guarded suite before
 every push (~4 min); it aborts on red. Bypass only when urgent:
 `git push --no-verify`.
 
-Both must agree (expected as of 2026-11-14:
-389 registered / 383 evaluated / 383 PASSED / 0 FAILED / 0 ERROR /
-6 SKIPPED for tools without a validate mode).
+Both must agree (expected as of 2026-12-09:
+413 registered / 411 evaluated / 411 PASSED / 0 FAILED / 0 ERROR /
+2 SKIPPED for tools without a validate mode).
 These counts drift over time: refresh them from `health_check_tool.py` (JSON
 report) before regenerating this skill, instead of trusting the numbers above.
 Exit code 1 means failures. Always use `.venv/bin/python` (or
@@ -327,17 +345,19 @@ jobs:
 
 - **lint**: installs `ruff==0.15.19` (the version this repo is pinned to)
   and checks ONLY the maintained-file manifest `ci/ruff_files.txt`
-  (35 files: router, sympy_eval, statistics, workspace, materials, audio math,
+  (58 files: router, sympy_eval, statistics, workspace, materials, audio math,
   composite, eurocode/fire/timber/concrete/pdelta, examples battery,
-  the 9 combinatorics modules + their shared helper + regression test).
+  the 9 combinatorics modules + their shared helper + regression test,
+  and the biology tools membrane_potential / smoldyn_diffusion / cobrapy_fba).
   `server.py` IS in the manifest and relies on the documented
   `E402`/`F401` per-file ignores in `.ruff.toml` (its imports ARE the
   registration mechanism) — never run repo-wide `ruff check .` as a CI
   gate: the legacy tree carries hundreds of pre-existing errors.
 - **smoke**: `pip install -r requirements.txt` (verified sufficient — no
   maxima/sage/lispium needed) then `python ci/smoke.py`, a stdio MCP
-  client that asserts initialize OK, exactly 3 meta-tools, 387 tools in
-  `list_tools`, and `validate` on `concrete_design_tool` + `pdelta_tool`.
+  client that asserts initialize OK, exactly 3 meta-tools, 410 tools in
+  `list_tools`, and `validate` on 12 tools (the glass batch, the biology
+  trio, `concrete_design_tool` and `pdelta_tool`).
 
 README is generated: edit `render_readme.py` and run
 `.venv/bin/python render_readme.py` (CI-check `--check` fails if stale).

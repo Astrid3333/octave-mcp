@@ -38,6 +38,27 @@ tests/test_pipeline_composer.py
 tests/test_audio_math.py
 pipeline_composer_tool.py
 audio_math_tool.py
+quantifier_logic_tool.py
+validity_domain_tool.py
+optics_tool.py
+tests/test_quantifier_logic.py
+tests/test_validity_domain.py
+
+# Glass tools (pasted-6)
+glass_batch_tool.py
+glass_properties_tool.py
+glass_melting_energy_tool.py
+fining_bubble_tool.py
+glass_color_redox_tool.py
+cullet_contamination_tool.py
+glass_wash_tool.py
+
+# Biofisica de membrana (Nernst / GHK / Nernst-Planck)
+tools/membrane_potential_tool.py
+
+# Submotores compilados / venv propio (Smoldyn, COBRApy)
+tools/smoldyn_diffusion_tool.py
+tools/cobrapy_fba_tool.py
 
 # Tools con motor Octave y submotor Python opcional
 # (metabolic_fba_tool, gillespie_ssa_tool, atomic_rydberg_tool)
@@ -48,4 +69,6 @@ _fba_worker.py
 _gillespy_worker.py
 _arc_worker.py
 tests/test_octave_submotor_tools.py
-ci/smoke_octave.py
+battery_sodium_tool.py
+chrono_tool.py
+_chrono_worker.py

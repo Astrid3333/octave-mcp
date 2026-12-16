@@ -1,5 +1,6 @@
 """Smoke test de CI: arranca el server stdio, verifica meta-tools, conteo
-de tools (410) y dos validaciones puras-python (concrete + pdelta).
+de tools (411) y diez validaciones puras-python (concrete, pdelta, los
+siete tools de vidrio de pasted-6, membrane_potential, smoldyn_diffusion y
 
 No requiere maxima/sage/lispium: solo el venv de requirements.txt.
 Sale con código 0 si todo pasa, 1 si algo falla.
@@ -74,12 +75,24 @@ def main():
             "tools", payload.get("names", []))
         if names and isinstance(names[0], dict):
             names = [t.get("name") for t in names]
-        if len(names) != 410:
-            fail(f"esperaba 410 tools, hay {len(names)}")
-        print("SMOKE: list_tools == 410 ok")
+        if len(names) != 411:
+            fail(f"esperaba 411 tools, hay {len(names)}")
+        print("SMOKE: list_tools == 411 ok")
 
         for i, tool in enumerate(
-            ("concrete_design_tool", "pdelta_tool"), start=4
+            (
+                "concrete_design_tool",
+                "pdelta_tool",
+                "glass_batch_tool",
+                "glass_properties_tool",
+                "glass_melting_energy_tool",
+                "fining_bubble_tool",
+                "glass_color_redox_tool",
+                "cullet_contamination_tool",
+                "glass_wash_tool",
+                "membrane_potential_tool",
+            ),
+            start=4,
         ):
             send({"jsonrpc": "2.0", "id": i, "method": "tools/call",
                   "params": {"name": tool, "arguments": {"mode": "validate"}}})
@@ -93,8 +106,9 @@ def main():
             if res.get("validation_passed") is not True:
                 fail(f"{tool} validation_passed={res.get('validation_passed')}"
                      f" ({res.get('total_passed')}/{res.get('total_checks')})")
-            print(f"SMOKE: {tool} validate "
-                  f"{res.get('total_passed')}/{res.get('total_checks')} ok")
+            passed = res.get("total_passed", res.get("checks_passed"))
+            total = res.get("total_checks", res.get("checks_total"))
+            print(f"SMOKE: {tool} validate {passed}/{total} ok")
     finally:
         try:
             proc.stdin.close()

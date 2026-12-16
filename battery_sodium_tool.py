@@ -13,7 +13,7 @@ Modos:
 PyBaMM es una dependencia pesada; se importa de forma perezosa para no
 penalizar el arranque del servidor.
 """
-import math
+import math  # noqa: F401
 
 from tool_registry import register_tool
 

@@ -37,7 +37,6 @@ data_confidence:
 """
 
 import math
-import sys
 
 # Sellmeier: n^2 = 1 + sum B_i l^2 / (l^2 - C_i), l en micras
 GLASSES = {
@@ -359,8 +358,8 @@ def compute_thin_film(params):
     if ns_fixed is None and sub_glass is None:
         raise ValueError("indicar 'n_sub' o 'glass' para el sustrato")
 
-    def ns_at(l):
-        return ns_fixed if ns_fixed is not None else _glass_n(sub_glass, l)
+    def ns_at(lam_um):
+        return ns_fixed if ns_fixed is not None else _glass_n(sub_glass, lam_um)
 
     layers = []
     for L in params.get("layers", []):
@@ -378,8 +377,8 @@ def compute_thin_film(params):
            "layers_um": [{"n": n, "thickness_um": d} for n, d in layers],
            "ideal_single_layer_index": math.sqrt(n0 * ns_at(lam))}
     if params.get("wavelengths_um"):
-        out["spectrum"] = [{"wavelength_um": float(l), "R": _film_R_T(float(l), n0, ns_at(float(l)), layers)[0]}
-                           for l in params["wavelengths_um"]]
+        out["spectrum"] = [{"wavelength_um": float(wl), "R": _film_R_T(float(wl), n0, ns_at(float(wl)), layers)[0]}
+                           for wl in params["wavelengths_um"]]
     return out
 
 

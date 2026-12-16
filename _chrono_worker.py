@@ -69,7 +69,7 @@ def _new_system(gravity=-G):
 
 
 def _run_free_fall(params):
-    import pychrono as chrono
+    import pychrono as chrono  # noqa: F401
 
     mass = _num(params, "mass_kg", 2.0, lo=0.0)
     z0 = _num(params, "z0_m", 10.0)
